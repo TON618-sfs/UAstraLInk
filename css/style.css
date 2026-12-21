@@ -28,3 +28,6 @@ h2 { font-size: 1rem; font-weight: 600; }
 .muted { color: var(--secondary-text); }
 :focus-visible { outline: 2px solid var(--main-focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Холст капель у заголовка чуть шире экрана: не даём странице ездить вбок */
+html, body { overflow-x: clip; }
