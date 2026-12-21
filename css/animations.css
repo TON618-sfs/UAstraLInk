@@ -46,10 +46,16 @@
   *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
 }
 
-/* Переход по вкладкам: нужный блок «отзывается» */
-@keyframes pop { 40% { scale: 1.02; } }
-.hero:target { animation: pop .6s var(--ease-apple); }
-#files:target, #settings:target { animation: pop .6s var(--ease-apple); }
+/* Переход по вкладкам: блок мягко сжимается и пружинит обратно, как кнопка в iOS.
+   rise обязан остаться первым в списке: иначе при смене вкладки он запустится заново
+   и блок на миг исчезнет. */
+@keyframes press {
+  35% { scale: .965; }
+  70% { scale: 1.015; }
+}
+.hero:target, .hero:target ~ .stats > .card, #files:target, #settings:target {
+  animation: rise .7s var(--ease-apple) backwards, press .6s var(--ease-apple);
+}
 
 /* Строки списка появляются по очереди */
 @keyframes slide-in { from { opacity: 0; translate: -16px 0; } }
