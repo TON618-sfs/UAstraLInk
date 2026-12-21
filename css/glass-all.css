@@ -1,0 +1,38 @@
+/* Оформление мелких стеклянных элементов. Значения блюра низкие ради скорости. */
+.card, .chip, .badge, .files li, .setting, .field, .brand, .dialog__body {
+  background: rgb(14 37 44 / .62);
+  --glass-blur: 2;
+}
+.card, .dialog__body { --glass-depth: 28; }
+.chip, .brand { padding: 6px 14px; border-radius: 999px; }
+.files li, .files li:last-child { border: 0; border-radius: 16px; padding: 0 14px; margin-top: 8px; }
+.setting { padding: 0 14px; border-radius: 16px; margin-top: 8px; }
+.field { display: block; margin-top: 4px; border-radius: 14px; }
+.dialog .field input { margin: 0; border: 0; background: transparent; }
+.dialog { padding: 0; border: 0; background: transparent; }
+.dialog__body {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: var(--bor-rad-main);
+  background: rgb(14 37 44 / .94);
+  /* плотный оттенок, чтобы страница под окном не мешала читать */
+  --glass-tint: rgb(14 37 44 / .93);
+  --glass-blur: 12;
+}
+.dialog__close { border-radius: 50%; }
+.dialog__close[data-glass] { position: absolute; }
+@media (max-width: 640px) {
+  .dialog { padding-bottom: 0; }
+  .dialog__body { border-radius: 28px 28px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* Окно не должно ездить вбок: прокрутка только по вертикали */
+.dialog {
+  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+/* overflow-x: clip вместе с auto превращается в hidden, поэтому режем и внутри */
+.dialog__body { overflow: clip; touch-action: pan-y; }

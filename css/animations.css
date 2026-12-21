@@ -45,3 +45,31 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
 }
+
+/* Переход по вкладкам: нужный блок «отзывается» */
+@keyframes pop { 40% { scale: 1.02; } }
+.hero:target { animation: pop .6s var(--ease-apple); }
+#files:target, #settings:target { animation: pop .6s var(--ease-apple); }
+
+/* Переключение «вход / регистрация» */
+@keyframes swap { from { opacity: 0; transform: translateX(32px); } }
+.auth-login, .auth-register { animation: swap .45s var(--ease-apple); }
+
+/* Строки списка появляются по очереди */
+@keyframes slide-in { from { opacity: 0; translate: -16px 0; } }
+.files li, .setting { animation: slide-in .6s var(--ease-apple) backwards; }
+.files li:nth-child(1) { animation-delay: .3s; }
+.files li:nth-child(2) { animation-delay: .36s; }
+.files li:nth-child(3) { animation-delay: .42s; }
+.files li:nth-child(4) { animation-delay: .48s; }
+
+/* Нажатия и наведение */
+.nav a, .link, .brand, .field, .setting, .button {
+  transition: color .3s, background-color .3s, scale .3s var(--ease-apple), box-shadow .3s;
+}
+.nav a:active, .link:active { scale: .94; }
+.field:focus-within { scale: 1.02; box-shadow: 0 0 0 2px var(--main-focus); }
+@media (hover: hover) {
+  .files li:hover, .setting:hover { translate: 4px 0; }
+  .files li { transition: transform .25s var(--ease-apple), opacity .25s, translate .3s var(--ease-apple); }
+}
