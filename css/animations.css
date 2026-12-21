@@ -1,0 +1,47 @@
+/* Пружинистые переходы в духе iOS, только opacity и transform: это дёшево. */
+:root { --ease-apple: cubic-bezier(.32, .72, 0, 1); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px) scale(.98); }
+}
+.hero, .stats > .card, #files, #settings { animation: rise .7s var(--ease-apple) backwards; }
+.stats > .card:nth-child(1) { animation-delay: .06s; }
+.stats > .card:nth-child(2) { animation-delay: .12s; }
+.stats > .card:nth-child(3) { animation-delay: .18s; }
+#files { animation-delay: .24s; }
+#settings { animation-delay: .3s; }
+
+.files li { transition: transform .25s var(--ease-apple), opacity .25s; }
+.files li:active { transform: scale(.98); opacity: .7; }
+.dialog .button { transition: transform .25s var(--ease-apple); }
+.dialog .button:active { transform: scale(.96); }
+
+/* Окно: появляется и уезжает плавно */
+.dialog {
+  opacity: 0;
+  transform: translateY(24px) scale(.92);
+  transition: opacity .25s ease, transform .5s var(--ease-apple),
+              display .5s allow-discrete, overlay .5s allow-discrete;
+}
+.dialog:popover-open { opacity: 1; transform: none; }
+.dialog::backdrop {
+  opacity: 0;
+  transition: opacity .35s ease, display .5s allow-discrete, overlay .5s allow-discrete;
+}
+.dialog:popover-open::backdrop { opacity: 1; }
+@starting-style {
+  .dialog:popover-open { opacity: 0; transform: translateY(24px) scale(.92); }
+  .dialog:popover-open::backdrop { opacity: 0; }
+}
+
+/* На телефоне окно выезжает снизу, как шторка */
+@media (max-width: 640px) {
+  .dialog { transform: translateY(100%); }
+  @starting-style {
+    .dialog:popover-open { transform: translateY(100%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}

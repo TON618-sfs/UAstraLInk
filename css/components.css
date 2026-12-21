@@ -121,3 +121,12 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+.dialog:popover-open { display: block; }
+
+.dialog__mode { position: absolute; opacity: 0; pointer-events: none; }
+.auth-register,
+.dialog:has(.dialog__mode:checked) .auth-login { display: none; }
+.dialog:has(.dialog__mode:checked) .auth-register { display: block; }
+.dialog:has(.dialog__mode:focus-visible) label.link { outline: 2px solid var(--main-focus); }
+label.link { display: inline-block; line-height: 44px; }

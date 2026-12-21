@@ -4,3 +4,15 @@
   .hero .button { width: 100%; }
   section { scroll-margin-top: 16px; }
 }
+
+@media (max-width: 640px) {
+  .dialog {
+    top: auto;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}

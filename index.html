@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Библиотека стекла -->
   <script defer src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
@@ -22,10 +23,10 @@
 
   <main>
     <section id="home" class="hero card">
-      <p class="status" id="status-connect">Не подключено</p>
+      <p class="status">Не подключено</p>
       <h1>Твой домашний сервер на орбите</h1>
       <p class="muted">Просмотр файлов и данных с удалённого компьютера в одном месте.</p>
-      <button type="button" id="connect-btn" class="button button--primary" data-glass="button" aria-haspopup="dialog">Подключиться</button>
+      <button type="button" class="button button--primary" data-glass="button" popovertarget="auth">Войти</button>
     </section>
 
     <section class="stats" aria-label="Состояние сервера">
@@ -79,23 +80,41 @@
     <a href="#settings">Настройки</a>
   </nav>
 
-  <dialog id="auth" class="dialog" aria-labelledby="auth-title">
-    <button type="button" class="dialog__close" id="auth-close" aria-label="Закрыть">✕</button>
-    <h2 id="auth-title">Вход</h2>
-    <form id="auth-form" method="post">
-      <label>Логин
-        <input name="login" autocomplete="username" autocapitalize="none" required>
-      </label>
-      <label>Пароль
-        <input name="password" type="password" autocomplete="current-password" required>
-      </label>
-      <button type="submit" class="button button--primary" id="auth-submit">Войти</button>
-      <p class="dialog__message" id="auth-message" role="status"></p>
-    </form>
-    <p class="muted"><span id="auth-question">Нет аккаунта?</span>
-      <button type="button" class="link" id="auth-switch">Зарегистрироваться</button></p>
+  <dialog popover id="auth" class="dialog" aria-label="Вход и регистрация">
+    <button type="button" class="dialog__close" popovertarget="auth" popovertargetaction="hide" aria-label="Закрыть">✕</button>
+    <!-- Переключатель «вход / регистрация» без JS, см. css/components.css -->
+    <input type="checkbox" id="auth-mode" class="dialog__mode" aria-label="Режим регистрации">
+    <!-- method="dialog": пока сервера нет, формы никуда не отправляются -->
+    <div class="auth-login">
+      <h2>Вход</h2>
+      <form method="dialog">
+        <label>Логин
+          <input name="login" autocomplete="username" autocapitalize="none" required>
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="button button--primary">Войти</button>
+      </form>
+      <p class="muted">Нет аккаунта? <label for="auth-mode" class="link">Зарегистрироваться</label></p>
+    </div>
+    <div class="auth-register">
+      <h2>Регистрация</h2>
+      <form method="dialog">
+        <label>Логин
+          <input name="login" autocomplete="username" autocapitalize="none" required>
+        </label>
+        <label>Почта
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="new-password" required>
+        </label>
+        <button type="submit" class="button button--primary">Создать аккаунт</button>
+      </form>
+      <p class="muted">Уже есть аккаунт? <label for="auth-mode" class="link">Войти</label></p>
+    </div>
+    <p class="dialog__message">Сервер ещё не готов, эта форма пока не работает.</p>
   </dialog>
-
-  <script src="js/app.js"></script>
 </body>
 </html>
