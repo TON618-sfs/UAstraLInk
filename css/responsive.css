@@ -1,0 +1,9 @@
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; gap: 8px; }
+  .nav { width: 100%; }
+  .nav a { flex: 1; padding: 0 8px; }
+  .stats { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .hero .button { width: 100%; }
+  section { scroll-margin-top: 130px; }
+}

@@ -1,0 +1,13 @@
+/* Настройки библиотеки. Фон элемента она превращает в оттенок стекла;
+   без скрипта это обычная тёмная поверхность. */
+.card {
+  background: rgb(21 27 46 / .78);
+  --glass-blur: 6;
+  --glass-depth: 28;
+}
+.nav {
+  background: rgb(21 27 46 / .7);
+  --glass-blur: 3;
+  --glass-accent: var(--main-focus);
+}
+.switch { --glass-accent: var(--main-focus); }
