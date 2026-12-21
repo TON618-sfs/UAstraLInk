@@ -1,11 +1,11 @@
 :root {
-  --main-color: #0B1020;
-  --card-surface: #151B2E;
-  --main-focus: #8B5CF6;
-  --main-text: #E2E8F0;
-  --secondary-text: #94A3B8;
+  --main-color: #06141A;
+  --card-surface: #0E252C;
+  --main-focus: #2DD4BF;
+  --main-text: #E6F4F1;
+  --secondary-text: #93B5B0;
   --bor-rad-main: 20px;
-  --hover-main-focus: #754ed1;
+  --hover-main-focus: #14B8A6;
 
   --space: 16px;
   color-scheme: dark;

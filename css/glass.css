@@ -1,12 +1,12 @@
 /* Настройки библиотеки. Фон элемента она превращает в оттенок стекла;
    без скрипта это обычная тёмная поверхность. */
+/* Большие карточки без стекла: в Firefox они сильно тормозили бы прокрутку. */
 .card {
-  background: rgb(21 27 46 / .78);
-  --glass-blur: 6;
-  --glass-depth: 28;
+  background: rgb(14 37 44 / .86);
+  border: 1px solid rgb(147 181 176 / .2);
 }
 .nav {
-  background: rgb(21 27 46 / .7);
+  background: rgb(14 37 44 / .75);
   --glass-blur: 3;
   --glass-accent: var(--main-focus);
 }
