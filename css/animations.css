@@ -51,10 +51,6 @@
 .hero:target { animation: pop .6s var(--ease-apple); }
 #files:target, #settings:target { animation: pop .6s var(--ease-apple); }
 
-/* Переключение «вход / регистрация» */
-@keyframes swap { from { opacity: 0; transform: translateX(32px); } }
-.auth-login, .auth-register { animation: swap .45s var(--ease-apple); }
-
 /* Строки списка появляются по очереди */
 @keyframes slide-in { from { opacity: 0; translate: -16px 0; } }
 .files li, .setting { animation: slide-in .6s var(--ease-apple) backwards; }

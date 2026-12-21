@@ -36,3 +36,11 @@
 }
 /* overflow-x: clip вместе с auto превращается в hidden, поэтому режем и внутри */
 .dialog__body { overflow: clip; touch-action: pan-y; }
+
+/* Облегчённый режим (не Chromium): обычные плотные поверхности вместо стекла */
+.lite :is(.card, .chip, .badge, .files li, .setting, .field, .brand) {
+  background: rgb(14 37 44 / .88);
+  border: 1px solid rgb(147 181 176 / .2);
+}
+.lite .dialog__body { background: var(--card-surface); border: 1px solid rgb(147 181 176 / .25); }
+.lite .dialog__close { position: absolute; }

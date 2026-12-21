@@ -125,8 +125,20 @@
 .dialog:popover-open { display: block; }
 
 .dialog__mode { position: absolute; opacity: 0; pointer-events: none; }
+/* Высота окна меняется плавно: одна форма сжимается до 0fr, другая раскрывается до 1fr */
+.auth-login, .auth-register {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .5s cubic-bezier(.32, .72, 0, 1), opacity .3s, visibility .5s;
+}
+.auth-clip {
+  min-height: 0;
+  overflow: hidden;
+  margin-inline: -6px;
+  padding-inline: 6px; /* место для рамки и увеличения поля в фокусе */
+}
 .auth-register,
-.dialog:has(.dialog__mode:checked) .auth-login { display: none; }
-.dialog:has(.dialog__mode:checked) .auth-register { display: block; }
+.dialog:has(.dialog__mode:checked) .auth-login { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.dialog:has(.dialog__mode:checked) .auth-register { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .dialog:has(.dialog__mode:focus-visible) label.link { outline: 2px solid var(--main-focus); }
 label.link { display: inline-block; line-height: 44px; }

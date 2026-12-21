@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Стекло на всех элементах. Убери эту строку, если начнёт лагать -->
   <link rel="stylesheet" href="css/glass-all.css">
+  <!-- Порядок важен: app.js решает, сколько стекла оставить, до запуска библиотеки -->
+  <script defer src="js/app.js"></script>
   <!-- Библиотека стекла -->
   <script defer src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 </head>
@@ -88,38 +90,43 @@
       <!-- Переключатель «вход / регистрация» без JS, см. css/components.css -->
       <input type="checkbox" id="auth-mode" class="dialog__mode" aria-label="Режим регистрации">
       <!-- method="dialog": пока сервера нет, формы никуда не отправляются -->
-      <div class="auth-login">
-        <h2>Вход</h2>
-        <form method="dialog">
-          <label>Логин
-            <span class="field" data-glass="panel"><input name="login" autocomplete="username" autocapitalize="none" required></span>
-          </label>
-          <label>Пароль
-            <span class="field" data-glass="panel"><input name="password" type="password" autocomplete="current-password" required></span>
-          </label>
-          <button type="submit" class="button button--primary" data-glass="button">Войти</button>
-        </form>
-        <p class="muted">Нет аккаунта? <label for="auth-mode" class="link">Зарегистрироваться</label></p>
-      </div>
-      <div class="auth-register">
-        <h2>Регистрация</h2>
-        <form method="dialog">
-          <label>Логин
-            <span class="field" data-glass="panel"><input name="login" autocomplete="username" autocapitalize="none" required></span>
-          </label>
-          <label>Почта
-            <span class="field" data-glass="panel"><input name="email" type="email" autocomplete="email" required></span>
-          </label>
-          <label>Пароль
-            <span class="field" data-glass="panel"><input name="password" type="password" autocomplete="new-password" required></span>
-          </label>
-          <button type="submit" class="button button--primary" data-glass="button">Создать аккаунт</button>
-        </form>
-        <p class="muted">Уже есть аккаунт? <label for="auth-mode" class="link">Войти</label></p>
+      <div class="auth-views">
+        <div class="auth-login">
+          <div class="auth-clip">
+            <h2>Вход</h2>
+            <form method="dialog">
+              <label>Логин
+                <span class="field" data-glass="panel"><input name="login" autocomplete="username" autocapitalize="none" required></span>
+              </label>
+              <label>Пароль
+                <span class="field" data-glass="panel"><input name="password" type="password" autocomplete="current-password" required></span>
+              </label>
+              <button type="submit" class="button button--primary" data-glass="button">Войти</button>
+            </form>
+            <p class="muted">Нет аккаунта? <label for="auth-mode" class="link">Зарегистрироваться</label></p>
+          </div>
+        </div>
+        <div class="auth-register">
+          <div class="auth-clip">
+            <h2>Регистрация</h2>
+            <form method="dialog">
+              <label>Логин
+                <span class="field" data-glass="panel"><input name="login" autocomplete="username" autocapitalize="none" required></span>
+              </label>
+              <label>Почта
+                <span class="field" data-glass="panel"><input name="email" type="email" autocomplete="email" required></span>
+              </label>
+              <label>Пароль
+                <span class="field" data-glass="panel"><input name="password" type="password" autocomplete="new-password" required></span>
+              </label>
+              <button type="submit" class="button button--primary" data-glass="button">Создать аккаунт</button>
+            </form>
+            <p class="muted">Уже есть аккаунт? <label for="auth-mode" class="link">Войти</label></p>
+          </div>
+        </div>
       </div>
       <p class="dialog__message">Сервер ещё не готов, эта форма пока не работает.</p>
     </div>
   </dialog>
-  <script src="js/app.js"></script>
 </body>
 </html>
