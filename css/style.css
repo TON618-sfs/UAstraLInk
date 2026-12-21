@@ -1,8 +1,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Фон задан на html, а не на body: иначе body может закрыть картинку #wallpaper.
+     Картинка здесь же служит запасной, если тег <img> не отрисуется. */
+  background: var(--main-color) url("../assets/images/space.webp") center / cover fixed;
+}
 body {
   min-height: 100dvh;
-  background: var(--main-color);
   color: var(--main-text);
   font: 16px/1.5 system-ui, -apple-system, sans-serif;
 }
