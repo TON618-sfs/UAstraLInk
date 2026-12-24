@@ -14,6 +14,7 @@ Web-based interface for accessing and exploring data stored on a remote home ser
 - Окно входа и регистрации без JavaScript (`popover`).
 - Liquid Glass на элементах и заголовок, который рассыпается на капли.
 - Выбор акцентного цвета (RGB) и фона, загрузка своей картинки (хранится только в браузере).
+- Две темы: Liquid Glass и Material You ([Material Web](https://github.com/material-components/material-web), переключается в настройках).
 - Анимации на CSS, адаптация под телефоны.
 - Облегчённый режим для браузеров не на Chromium, чтобы не лагало.
 
@@ -49,6 +50,7 @@ python -m http.server 8000
 | `css/responsive.css` | стили для телефонов |
 | `js/app.js` | выбор режима стекла, здесь же будет логика |
 | `js/customize.js` | цвет и фон |
+| `js/theme.js`, `css/material.css` | тема Material You |
 | `assets/images/`, `assets/wallpapers/` | фоны |
 
 ## Проверка

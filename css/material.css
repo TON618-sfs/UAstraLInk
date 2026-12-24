@@ -1,0 +1,82 @@
+/* Переключатель темы виден в обеих темах */
+.segments { display: flex; margin-top: 10px; border: 1px solid rgb(var(--edge-rgb) / .5); border-radius: 999px; }
+.segments label { position: relative; flex: 1; cursor: pointer; }
+.segments input { position: absolute; opacity: 0; }
+.segments span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-size: .9rem; }
+.segments input:checked + span { background: var(--main-focus); color: var(--on-accent, #032420); font-weight: 600; }
+.segments input:focus-visible + span { outline: 2px solid var(--main-text); }
+#theme-message:not(:empty) { margin-top: 8px; font-size: .875rem; }
+
+/* ===== Material You ===== */
+html.material {
+  /* Запасная палитра; точную считает material-color-utilities в js/theme.js */
+  --md-sys-color-primary: color-mix(in srgb, var(--main-focus) 75%, #fff);
+  --md-sys-color-on-primary: #06201d;
+  --md-sys-color-secondary-container: color-mix(in srgb, var(--main-focus) 30%, #1a2224);
+  --md-sys-color-on-secondary-container: #e2f3f0;
+  --md-sys-color-surface: color-mix(in srgb, var(--main-focus) 5%, #101416);
+  --md-sys-color-surface-container: color-mix(in srgb, var(--main-focus) 8%, #1a1f21);
+  --md-sys-color-surface-container-high: color-mix(in srgb, var(--main-focus) 10%, #24292b);
+  --md-sys-color-surface-container-highest: color-mix(in srgb, var(--main-focus) 12%, #2e3436);
+  --md-sys-color-on-surface: #e1e3e3;
+  --md-sys-color-on-surface-variant: #bfc8c9;
+  --md-sys-color-outline: #899294;
+  --md-sys-color-outline-variant: #3f484a;
+  --md-ref-typeface-brand: Roboto, system-ui, sans-serif;
+  --md-ref-typeface-plain: Roboto, system-ui, sans-serif;
+  --main-text: var(--md-sys-color-on-surface);
+  --secondary-text: var(--md-sys-color-on-surface-variant);
+}
+html.material body { font-family: Roboto, system-ui, sans-serif; }
+html.material h1 { font-weight: 400; }
+
+/* Плотные поверхности вместо стекла, крупные скругления */
+html.material .card, html.material .dialog__body {
+  background: var(--md-sys-color-surface-container);
+  border: 0;
+  border-radius: 28px;
+}
+html.material .custom, html.material .files li, html.material .setting {
+  background: var(--md-sys-color-surface-container-high);
+  border: 0;
+  border-radius: 20px;
+}
+html.material .custom .setting { background: var(--md-sys-color-surface-container-highest); }
+html.material .chip, html.material .badge, html.material .brand {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: 0;
+  border-radius: 8px;
+}
+html.material .button--primary, html.material .segments input:checked + span {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+html.material .link { color: var(--md-sys-color-primary); }
+html.material .field {
+  background: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 4px;
+}
+
+/* Навигационная панель Material 3 */
+html.material .nav {
+  left: 0;
+  bottom: 0;
+  transform: none;
+  width: 100%;
+  justify-content: center;
+  padding: 12px 8px max(16px, env(safe-area-inset-bottom));
+  border-radius: 0;
+  background: var(--md-sys-color-surface-container);
+}
+html.material .nav a { max-width: 160px; min-height: 40px; font-size: .875rem; transition: background-color .2s; }
+html.material .nav a.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+
+/* Компоненты Material Web */
+.md-ready [hidden] { display: none !important; }
+.md-ready .channel md-slider { min-width: 0; width: 100%; }
+.md-ready .dialog md-outlined-text-field { width: 100%; }
+.md-ready .dialog md-filled-button { width: 100%; }
+.md-ready .hero md-filled-button { min-width: 160px; }
+.md-ready md-icon-button.dialog__close { position: absolute; }

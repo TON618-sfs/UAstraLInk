@@ -14,7 +14,19 @@
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Стекло на всех элементах. Убери эту строку, если начнёт лагать -->
   <link rel="stylesheet" href="css/glass-all.css">
+  <link rel="stylesheet" href="css/material.css">
+  <!-- Откуда брать официальные библиотеки Google для темы Material You -->
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web@2/",
+        "@material/material-color-utilities": "https://esm.run/@material/material-color-utilities@0.3.0"
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <!-- Порядок важен: app.js решает, сколько стекла оставить, до запуска библиотеки -->
+  <script defer src="js/theme.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/customize.js"></script>
   <!-- Библиотека стекла -->
@@ -71,6 +83,14 @@
 
     <section id="settings" class="card" data-glass="panel">
       <h2>Настройки</h2>
+      <div class="custom" data-glass="panel">
+        <h3 id="theme-title">Тема</h3>
+        <div class="segments" role="radiogroup" aria-labelledby="theme-title">
+          <label><input type="radio" name="theme" value="glass" checked><span>Liquid Glass</span></label>
+          <label><input type="radio" name="theme" value="material"><span>Material You</span></label>
+        </div>
+        <p class="muted" id="theme-message" role="status"></p>
+      </div>
       <div class="custom fold" data-glass="panel">
         <input type="checkbox" class="fold__toggle" id="fold-conn" checked>
         <h3><label class="fold__head" for="fold-conn">Подключение</label></h3>
