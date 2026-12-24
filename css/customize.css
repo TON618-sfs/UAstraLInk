@@ -3,10 +3,10 @@
   margin-top: 12px;
   padding: 16px;
   border-radius: 16px;
-  background: rgb(14 37 44 / .62);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
   --glass-blur: 2;
 }
-.lite .custom { background: rgb(14 37 44 / .88); border: 1px solid rgb(147 181 176 / .2); }
+.lite .custom { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid color-mix(in srgb, var(--edge) 20%, transparent); }
 .custom h3 { font-size: .95rem; margin-bottom: 12px; }
 
 .dots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -33,7 +33,7 @@
 
 .custom__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .custom__actions .button { display: inline-grid; place-items: center; }
-#reset-look { background: rgb(147 181 176 / .2); color: var(--main-text); }
+#reset-look { background: color-mix(in srgb, var(--edge) 20%, transparent); color: var(--main-text); }
 .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .upload:focus-within { outline: 2px solid var(--main-text); }
 #custom-message:not(:empty) { margin-top: 8px; font-size: .875rem; }

@@ -1,12 +1,15 @@
 :root {
   --main-color: #06141A;
-  --card-surface: #0E252C;
+  --card-surface: var(--surface);
   --main-focus: #2DD4BF;
   --main-text: #E6F4F1;
   --secondary-text: #93B5B0;
   --bor-rad-main: 20px;
   --hover-main-focus: #14B8A6;
 
+  /* Поверхности и рамки подкрашены акцентным цветом */
+  --surface: color-mix(in srgb, var(--main-focus) 20%, #08131a);
+  --edge: color-mix(in srgb, var(--main-focus) 45%, #93b5b0);
   --space: 16px;
   color-scheme: dark;
 }

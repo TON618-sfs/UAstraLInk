@@ -1,6 +1,6 @@
 /* Оформление мелких стеклянных элементов. Значения блюра низкие ради скорости. */
 .card, .chip, .badge, .files li, .setting, .field, .brand, .dialog__body {
-  background: rgb(14 37 44 / .62);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
   --glass-blur: 2;
 }
 .card, .dialog__body { --glass-depth: 28; }
@@ -14,9 +14,9 @@
   position: relative;
   padding: 28px 24px;
   border-radius: var(--bor-rad-main);
-  background: rgb(14 37 44 / .94);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   /* плотный оттенок, чтобы страница под окном не мешала читать */
-  --glass-tint: rgb(14 37 44 / .93);
+  --glass-tint: color-mix(in srgb, var(--surface) 93%, transparent);
   --glass-blur: 12;
 }
 .dialog__close { border-radius: 50%; }
@@ -39,8 +39,8 @@
 
 /* Облегчённый режим (не Chromium): обычные плотные поверхности вместо стекла */
 .lite :is(.card, .chip, .badge, .files li, .setting, .field, .brand) {
-  background: rgb(14 37 44 / .88);
-  border: 1px solid rgb(147 181 176 / .2);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--edge) 20%, transparent);
 }
-.lite .dialog__body { background: var(--card-surface); border: 1px solid rgb(147 181 176 / .25); }
+.lite .dialog__body { background: var(--card-surface); border: 1px solid color-mix(in srgb, var(--edge) 25%, transparent); }
 .lite .dialog__close { position: absolute; }

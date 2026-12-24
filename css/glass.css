@@ -2,11 +2,11 @@
    без скрипта это обычная тёмная поверхность. */
 /* Большие карточки без стекла: в Firefox они сильно тормозили бы прокрутку. */
 .card {
-  background: rgb(14 37 44 / .86);
-  border: 1px solid rgb(147 181 176 / .2);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--edge) 20%, transparent);
 }
 .nav {
-  background: rgb(14 37 44 / .75);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
   --glass-blur: 3;
   --glass-accent: var(--main-focus);
 }
