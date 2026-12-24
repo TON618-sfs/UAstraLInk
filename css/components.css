@@ -142,3 +142,7 @@
 .dialog:has(.dialog__mode:checked) .auth-register { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .dialog:has(.dialog__mode:focus-visible) label.link { outline: 2px solid var(--main-focus); }
 label.link { display: inline-block; line-height: 44px; }
+
+/* Длинная подпись не должна сплющивать переключатель */
+.setting > span { min-width: 0; }
+.setting > .switch { flex-shrink: 0; }
