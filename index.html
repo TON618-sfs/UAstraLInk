@@ -9,12 +9,14 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/customize.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Стекло на всех элементах. Убери эту строку, если начнёт лагать -->
   <link rel="stylesheet" href="css/glass-all.css">
   <!-- Порядок важен: app.js решает, сколько стекла оставить, до запуска библиотеки -->
   <script defer src="js/app.js"></script>
+  <script defer src="js/customize.js"></script>
   <!-- Библиотека стекла -->
   <script defer src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 </head>
@@ -52,18 +54,28 @@
       </article>
     </section>
 
-    <section id="files" class="card" data-glass="panel">
-      <h2>Файлы <span class="badge" data-glass="panel">пример</span></h2>
+    <section id="files" class="card fold" data-glass="panel">
+      <input type="checkbox" class="fold__toggle" id="fold-files" checked>
+      <h2><label class="fold__head" for="fold-files">Файлы <span class="badge" data-glass="panel">пример</span></label></h2>
+      <div class="fold__body">
+        <div class="fold__clip">
       <ul class="files">
         <li data-glass="panel"><span aria-hidden="true">📁</span> Фотографии <span class="muted">папка</span></li>
         <li data-glass="panel"><span aria-hidden="true">📁</span> Документы <span class="muted">папка</span></li>
         <li data-glass="panel"><span aria-hidden="true">🎬</span> video.mp4 <span class="muted">видео</span></li>
         <li data-glass="panel"><span aria-hidden="true">📄</span> notes.txt <span class="muted">текст</span></li>
       </ul>
+        </div>
+      </div>
     </section>
 
     <section id="settings" class="card" data-glass="panel">
       <h2>Настройки</h2>
+      <div class="custom fold" data-glass="panel">
+        <input type="checkbox" class="fold__toggle" id="fold-conn" checked>
+        <h3><label class="fold__head" for="fold-conn">Подключение</label></h3>
+        <div class="fold__body">
+          <div class="fold__clip">
       <div class="setting" data-glass="panel">
         <span>Переподключаться автоматически</span>
         <label class="switch" data-glass="switch">
@@ -75,6 +87,96 @@
         <label class="switch" data-glass="switch">
           <input type="checkbox" aria-label="Уведомления">
         </label>
+      </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom fold" data-glass="panel">
+        <input type="checkbox" class="fold__toggle" id="fold-color">
+        <h3><label class="fold__head" for="fold-color">Акцентный цвет</label></h3>
+        <div class="fold__body">
+          <div class="fold__clip">
+        <div class="dots">
+          <button type="button" class="dot" style="--dot: #2dd4bf" data-accent="#2dd4bf" aria-label="Мятный"></button>
+          <button type="button" class="dot" style="--dot: #8b5cf6" data-accent="#8b5cf6" aria-label="Фиолетовый"></button>
+          <button type="button" class="dot" style="--dot: #3b82f6" data-accent="#3b82f6" aria-label="Синий"></button>
+          <button type="button" class="dot" style="--dot: #ec4899" data-accent="#ec4899" aria-label="Розовый"></button>
+          <button type="button" class="dot" style="--dot: #f97316" data-accent="#f97316" aria-label="Оранжевый"></button>
+          <button type="button" class="dot" style="--dot: #22c55e" data-accent="#22c55e" aria-label="Зелёный"></button>
+        </div>
+        <div class="channel">
+          <span>R</span>
+          <div class="channel__slider" data-glass="slider">
+            <input type="range" id="accent-r" min="0" max="255" value="45" aria-label="Красный">
+          </div>
+          <output id="accent-r-out">45</output>
+        </div>
+        <div class="channel">
+          <span>G</span>
+          <div class="channel__slider" data-glass="slider">
+            <input type="range" id="accent-g" min="0" max="255" value="212" aria-label="Зелёный">
+          </div>
+          <output id="accent-g-out">212</output>
+        </div>
+        <div class="channel">
+          <span>B</span>
+          <div class="channel__slider" data-glass="slider">
+            <input type="range" id="accent-b" min="0" max="255" value="191" aria-label="Синий">
+          </div>
+          <output id="accent-b-out">191</output>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom fold" data-glass="panel">
+        <input type="checkbox" class="fold__toggle" id="fold-wall">
+        <h3><label class="fold__head" for="fold-wall">Фон</label></h3>
+        <div class="fold__body">
+          <div class="fold__clip">
+        <div class="thumbs" role="radiogroup" aria-label="Фон">
+          <label class="thumb">
+            <input type="radio" name="wallpaper" value="space" checked>
+            <img src="assets/images/space.webp" alt="" loading="lazy">
+            <span>Космос</span>
+          </label>
+          <label class="thumb">
+            <input type="radio" name="wallpaper" value="sunset">
+            <img src="assets/wallpapers/sunset.webp" alt="" loading="lazy">
+            <span>Закат</span>
+          </label>
+          <label class="thumb">
+            <input type="radio" name="wallpaper" value="ocean">
+            <img src="assets/wallpapers/ocean.webp" alt="" loading="lazy">
+            <span>Океан</span>
+          </label>
+          <label class="thumb">
+            <input type="radio" name="wallpaper" value="bloom">
+            <img src="assets/wallpapers/bloom.webp" alt="" loading="lazy">
+            <span>Пузыри</span>
+          </label>
+          <label class="thumb">
+            <input type="radio" name="wallpaper" value="ribbons">
+            <img src="assets/wallpapers/ribbons.webp" alt="" loading="lazy">
+            <span>Ленты</span>
+          </label>
+          <label class="thumb" id="custom-thumb" hidden>
+            <input type="radio" name="wallpaper" value="custom">
+            <img alt="">
+            <span>Свой</span>
+          </label>
+        </div>
+        <div class="custom__actions">
+          <label class="button button--primary upload" data-glass="button">
+            Загрузить свой
+            <input type="file" id="upload" accept="image/*">
+          </label>
+          <button type="button" class="button" id="reset-look" data-glass="button">Сбросить</button>
+        </div>
+        <p class="muted" id="custom-message" role="status"></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>

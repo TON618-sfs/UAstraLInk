@@ -13,6 +13,7 @@ Web-based interface for accessing and exploring data stored on a remote home ser
 - Главная, файлы и настройки, меню внизу экрана.
 - Окно входа и регистрации без JavaScript (`popover`).
 - Liquid Glass на элементах и заголовок, который рассыпается на капли.
+- Выбор акцентного цвета (RGB) и фона, загрузка своей картинки (хранится только в браузере).
 - Анимации на CSS, адаптация под телефоны.
 - Облегчённый режим для браузеров не на Chromium, чтобы не лагало.
 
@@ -47,7 +48,8 @@ python -m http.server 8000
 | `css/animations.css` | анимации |
 | `css/responsive.css` | стили для телефонов |
 | `js/app.js` | выбор режима стекла, здесь же будет логика |
-| `assets/images/` | фон |
+| `js/customize.js` | цвет и фон |
+| `assets/images/`, `assets/wallpapers/` | фоны |
 
 ## Проверка
 

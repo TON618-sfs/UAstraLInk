@@ -3,7 +3,7 @@ html {
   scroll-behavior: smooth;
   /* Фон задан на html, а не на body: иначе body может закрыть картинку #wallpaper.
      Картинка здесь же служит запасной, если тег <img> не отрисуется. */
-  background: var(--main-color) url("../assets/images/space.webp") center / cover fixed;
+  background: var(--main-color) var(--wallpaper, url("../assets/images/space.webp")) center / cover fixed;
 }
 body {
   min-height: 100dvh;
