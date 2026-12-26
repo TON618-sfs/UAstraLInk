@@ -81,6 +81,10 @@
   text-decoration: none;
   cursor: pointer;
 }
+/* Кнопка занимает всю строку: нажать можно в любое место карточки */
+.files li .files__row { width: 100%; padding: 0 14px; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.files li:has(.files__row) { padding: 0; }
+.files__row:focus-visible { outline: 2px solid var(--main-focus); outline-offset: -2px; }
 .files__name { min-width: 0; overflow-wrap: anywhere; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: var(--space); min-height: 56px; }
 
@@ -162,3 +166,12 @@ label.link { display: inline-block; line-height: 44px; }
 /* Длинная подпись не должна сплющивать переключатель */
 .setting > span { min-width: 0; }
 .setting > .switch { flex-shrink: 0; }
+
+/* Окно просмотра файла */
+.viewer { width: min(100% - 32px, 720px); }
+.viewer h2 { padding-right: 44px; overflow-wrap: anywhere; }
+.viewer__content { max-height: 60dvh; overflow-y: auto; overscroll-behavior: contain; text-align: left; }
+.viewer__content pre { font: .8rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.viewer__content :is(img, video) { display: block; max-width: 100%; max-height: 60dvh; margin-inline: auto; border-radius: 16px; }
+.viewer__content audio { width: 100%; }
+.viewer__raw { color: var(--main-text); display: flex; justify-content: center; align-items: center; margin-top: 14px; text-decoration: none; }
