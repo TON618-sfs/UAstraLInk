@@ -74,3 +74,11 @@
 .fold__clip { min-height: 0; overflow: hidden; margin-inline: -8px; padding-inline: 8px; }
 .custom.fold { padding-block: 6px; }
 .custom.fold .fold__clip > :last-child { margin-bottom: 10px; }
+
+/* Переключатель из двух вариантов */
+.segments { display: flex; margin: 8px 0 10px; border: 1px solid rgb(var(--edge-rgb) / .5); border-radius: 999px; }
+.segments label { position: relative; flex: 1; cursor: pointer; }
+.segments input { position: absolute; opacity: 0; }
+.segments span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-size: .9rem; transition: background-color .3s, color .3s; }
+.segments input:checked + span { background: var(--main-focus); color: var(--on-accent, #032420); font-weight: 600; }
+.segments input:focus-visible + span { outline: 2px solid var(--main-text); }

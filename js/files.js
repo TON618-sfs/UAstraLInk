@@ -21,7 +21,6 @@ const viewerName = document.getElementById("viewer-name");
 const viewerContent = document.getElementById("viewer-content");
 const viewerDownload = document.getElementById("viewer-raw");
 let entries = [];
-let folder = ""; // пустая строка означает корень
 
 function formatSize(bytes) {
     if (bytes < 1024) return `${bytes} Б`;
@@ -91,7 +90,7 @@ viewer.addEventListener("toggle", (event) => {
 });
 
 // Имена файлов вставляются только через textContent, чтобы они не стали разметкой
-function addRow(control, icon, name, info = "") {
+function addRow(target, control, icon, name, info) {
     const li = document.createElement("li");
     if (!document.documentElement.classList.contains("lite")) li.dataset.glass = "panel";
     const parts = [icon, name, info].map((text) => {
@@ -102,43 +101,152 @@ function addRow(control, icon, name, info = "") {
     parts[0].setAttribute("aria-hidden", "true");
     parts[1].className = "files__name";
     parts[2].className = "muted";
+    control.type = "button";
     control.className = "files__row";
     control.append(...parts);
     li.append(control);
-    list.append(li);
+    target.append(li);
+    return li;
 }
 
-function folderButton(path) {
+// Два способа открывать папки, выбираются в настройках:
+// "into": папка разворачивается на весь блок (переход внутрь);
+// "tree": папка раздвигается прямо в списке.
+const MODE_KEY = "uastralink-folders";
+let mode = "into";
+try {
+    if (localStorage.getItem(MODE_KEY) === "tree") mode = "tree";
+} catch { /* хранилище недоступно: остаётся режим по умолчанию */ }
+
+let current = ""; // открытая папка в режиме "into", пустая строка означает корень
+let moving = false; // пока идёт переход, новые нажатия не принимаются
+
+function addFolder(target, path, name) {
     const button = document.createElement("button");
-    button.type = "button";
+    if (mode === "into") {
+        const row = addRow(target, button, "📁", name, "папка");
+        button.addEventListener("click", () => enter(path, row));
+        return;
+    }
+    button.setAttribute("aria-expanded", "false");
+    const li = addRow(target, button, "📁", name, "папка");
+    li.className = "folder";
+
+    const body = document.createElement("div");
+    body.className = "folder__body";
+    const clip = document.createElement("div");
+    clip.className = "folder__clip";
+    const inner = document.createElement("ul");
+    inner.className = "files";
+    clip.append(inner);
+    body.append(clip);
+    li.append(body);
+
     button.addEventListener("click", () => {
-        folder = path;
-        render();
-        list.querySelector(".files__row")?.focus();
+        if (!inner.childElementCount) renderFolder(inner, path);
+        body.offsetHeight; // браузер должен увидеть свёрнутое состояние, иначе анимации не будет
+        const open = li.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", open);
     });
-    return button;
 }
 
 const parentOf = (path) => path.slice(0, Math.max(path.lastIndexOf("/"), 0));
+const childrenOf = (folder) => entries
+    .filter((entry) => parentOf(entry.path) === folder)
+    .sort((a, b) => (a.type === b.type ? a.path.localeCompare(b.path) : a.type === "dir" ? -1 : 1));
 
-function render() {
-    list.replaceChildren();
-    if (folder) addRow(folderButton(parentOf(folder)), "↩", "Назад", folder);
-
-    entries
-        .filter((entry) => parentOf(entry.path) === folder)
-        .sort((a, b) => (a.type === b.type ? a.path.localeCompare(b.path) : a.type === "dir" ? -1 : 1))
+function renderFolder(target, folder) {
+    childrenOf(folder)
         .forEach(({ path, type, size, url }) => {
             const name = path.slice(path.lastIndexOf("/") + 1);
             if (type === "dir") {
-                addRow(folderButton(path), "📁", name, "папка");
+                addFolder(target, path, name);
                 return;
             }
             const button = document.createElement("button");
-            button.type = "button";
             button.addEventListener("click", () => openFile({ name, size, url }));
-            addRow(button, "📄", name, formatSize(size));
+            addRow(target, button, "📄", name, formatSize(size));
         });
+}
+
+// Показывает содержимое одной папки (режим "into")
+function show(folder) {
+    current = folder;
+    list.replaceChildren();
+    if (folder) {
+        const back = document.createElement("button");
+        addRow(list, back, "↩", "Назад", folder);
+        back.addEventListener("click", leave);
+    }
+    renderFolder(list, folder);
+}
+
+// Прямоугольник одной строки внутри списка, в виде обрезки всего списка
+const clipTo = (top, height, total) => `inset(${top}px 0px ${Math.max(total - top - height, 0)}px 0px round 16px)`;
+const FULL = "inset(0px 0px 0px 0px round 16px)";
+
+function animate(frames, duration) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) duration = 0;
+    const easing = getComputedStyle(list).getPropertyValue("--ease-apple").trim() || "ease";
+    const animation = list.animate(frames, { duration, fill: "forwards", easing: "ease" });
+    try { animation.effect.updateTiming({ easing }); } catch { /* старый браузер: обычный ease */ }
+    return animation;
+}
+
+// Папка разворачивается из своей строки на весь блок
+async function enter(folder, row) {
+    if (moving) return;
+    moving = true;
+    const top = row.offsetTop - list.offsetTop;
+    const height = row.offsetHeight;
+    const before = list.offsetHeight;
+    list.classList.add("files--into");
+    show(folder);
+    const after = list.offsetHeight;
+    const animation = animate([
+        { height: `${before}px`, clipPath: clipTo(top, height, before) },
+        { height: `${after}px`, clipPath: FULL },
+    ], 500);
+    await animation.finished;
+    animation.cancel();
+    list.querySelector(".files__row")?.focus({ preventScroll: true });
+    moving = false;
+}
+
+// Обратно: содержимое сворачивается в строку папки, из которой вышли
+async function leave() {
+    if (moving) return;
+    moving = true;
+    const from = current;
+    const parent = parentOf(from);
+    const row = list.firstElementChild;
+    const step = row.offsetHeight + 8;
+    const index = childrenOf(parent).findIndex((entry) => entry.path === from) + (parent ? 1 : 0);
+    const before = list.offsetHeight;
+    const total = (childrenOf(parent).length + (parent ? 1 : 0)) * step;
+    const collapse = animate([
+        { height: `${before}px`, clipPath: FULL },
+        { height: `${total}px`, clipPath: clipTo(index * step, row.offsetHeight, total) },
+    ], 400);
+    await collapse.finished;
+    show(parent);
+    collapse.cancel();
+    const fade = animate([{ opacity: .3 }, { opacity: 1 }], 250);
+    await fade.finished;
+    fade.cancel();
+    list.children[index]?.querySelector(".files__row")?.focus({ preventScroll: true });
+    moving = false;
+}
+
+// Переключатель в настройках
+for (const radio of document.querySelectorAll('[name="folders"]')) {
+    radio.checked = radio.value === mode;
+    radio.addEventListener("change", () => {
+        mode = radio.value;
+        try { localStorage.setItem(MODE_KEY, mode); } catch { /* не запомнится, не страшно */ }
+        list.classList.remove("files--into");
+        if (entries.length) show("");
+    });
 }
 
 function showMessage(text) {
@@ -151,6 +259,6 @@ showMessage("Загружаю…");
 loadTree()
     .then((result) => {
         entries = result;
-        render();
+        show("");
     })
     .catch((error) => showMessage(`Не удалось загрузить файлы: ${error.message}`));

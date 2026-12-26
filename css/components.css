@@ -167,6 +167,31 @@ label.link { display: inline-block; line-height: 44px; }
 .setting > span { min-width: 0; }
 .setting > .switch { flex-shrink: 0; }
 
+/* Раскрывающиеся папки: высота плавно меняется от 0fr до 1fr */
+ul.files li.folder { flex-direction: column; align-items: stretch; gap: 0; }
+ul.files li.folder:hover { translate: none; } /* иначе сдвигается всё содержимое папки */
+ul.files li.folder:active { transform: none; opacity: 1; }
+.folder > .files__row { flex: none; }
+.folder > .files__row::after { content: "›"; transition: rotate .45s var(--ease-apple); }
+.folder.is-open > .files__row::after { rotate: 90deg; }
+.folder__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .45s var(--ease-apple), visibility .45s;
+}
+.folder.is-open > .folder__body { grid-template-rows: 1fr; visibility: visible; }
+.folder__clip { min-height: 0; overflow: hidden; }
+ul.files .folder__clip > .files { margin: 0; padding: 0 10px 10px; }
+ul.files .folder__clip li { animation-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .folder__body, .folder > .files__row::after { transition: none; }
+}
+
+/* Переход внутрь папки: анимирует js/files.js */
+ul.files.files--into { overflow: clip; }
+ul.files.files--into li { animation: none; }
+
 /* Окно просмотра файла */
 .viewer { width: min(100% - 32px, 720px); }
 .viewer h2 { padding-right: 44px; overflow-wrap: anywhere; }
