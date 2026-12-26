@@ -49,6 +49,7 @@ python -m http.server 8000
 | `css/responsive.css` | стили для телефонов |
 | `js/app.js` | выбор режима стекла, здесь же будет логика |
 | `js/customize.js` | цвет и фон |
+| `js/files.js` | список файлов (сейчас из GitHub) |
 | `assets/images/`, `assets/wallpapers/` | фоны |
 
 ## Проверка

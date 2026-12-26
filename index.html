@@ -17,6 +17,7 @@
   <!-- Порядок важен: app.js решает, сколько стекла оставить, до запуска библиотеки -->
   <script defer src="js/app.js"></script>
   <script defer src="js/customize.js"></script>
+  <script defer src="js/files.js"></script>
   <!-- Библиотека стекла -->
   <script defer src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 </head>
@@ -56,15 +57,10 @@
 
     <section id="files" class="card fold" data-glass="panel">
       <input type="checkbox" class="fold__toggle" id="fold-files" checked>
-      <h2><label class="fold__head" for="fold-files">Файлы <span class="badge" data-glass="panel">пример</span></label></h2>
+      <h2><label class="fold__head" for="fold-files">Файлы <span class="badge" data-glass="panel">из GitHub</span></label></h2>
       <div class="fold__body">
         <div class="fold__clip">
-      <ul class="files">
-        <li data-glass="panel"><span aria-hidden="true">📁</span> Фотографии <span class="muted">папка</span></li>
-        <li data-glass="panel"><span aria-hidden="true">📁</span> Документы <span class="muted">папка</span></li>
-        <li data-glass="panel"><span aria-hidden="true">🎬</span> video.mp4 <span class="muted">видео</span></li>
-        <li data-glass="panel"><span aria-hidden="true">📄</span> notes.txt <span class="muted">текст</span></li>
-      </ul>
+      <ul class="files"></ul>
         </div>
       </div>
     </section>

@@ -65,7 +65,23 @@
   border-bottom: 1px solid color-mix(in srgb, var(--edge) 20%, transparent);
 }
 .files li:last-child { border-bottom: 0; }
-.files .muted { margin-left: auto; font-size: .875rem; }
+.files .muted { margin-left: auto; font-size: .875rem; white-space: nowrap; }
+.files__row {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.files__name { min-width: 0; overflow-wrap: anywhere; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: var(--space); min-height: 56px; }
 
 .dialog {
