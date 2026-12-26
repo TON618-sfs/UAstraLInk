@@ -4,9 +4,8 @@
 const forced = new URLSearchParams(location.search).get("glass");
 const isChromium = /Chrome\//.test(navigator.userAgent);
 const lite = forced ? forced === "lite" : !isChromium;
-const material = document.documentElement.classList.contains("material"); // там стекла нет совсем
 
-if (lite && !material) {
+if (lite) {
     document.documentElement.classList.add("lite");
     // Стекло остаётся только на меню, основных кнопках и переключателях
     document.querySelectorAll('[data-glass="panel"], .brand, .dialog__close')
