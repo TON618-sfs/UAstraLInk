@@ -183,14 +183,12 @@ ul.files li.folder:active { transform: none; opacity: 1; }
 .folder.is-open > .folder__body { grid-template-rows: 1fr; visibility: visible; }
 .folder__clip { min-height: 0; overflow: hidden; }
 ul.files .folder__clip > .files { margin: 0; padding: 0 10px 10px; }
-ul.files .folder__clip li { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .folder__body, .folder > .files__row::after { transition: none; }
 }
 
 /* Переход внутрь папки: анимирует js/files.js */
 ul.files.files--into { overflow: clip; }
-ul.files.files--into li { animation: none; }
 
 /* Окно просмотра файла */
 .viewer { width: min(100% - 32px, 720px); }

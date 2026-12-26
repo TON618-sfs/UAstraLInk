@@ -89,6 +89,38 @@ viewer.addEventListener("toggle", (event) => {
     viewerContent.replaceChildren();
 });
 
+// Анимации строк. Двигаются только сами карточки (scale, translate): прозрачность
+// или обрезка на всём списке заставляют стекло мерцать.
+const EASE = "cubic-bezier(.32, .72, 0, 1)";
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Увеличение из центра. Прозрачность меняется только у содержимого, не у стекла.
+function grow(li, delay = 0) {
+    if (calm()) return;
+    const timing = { duration: 450, delay, easing: EASE, fill: "backwards" };
+    li.animate([{ scale: .82 }, { scale: 1 }], timing);
+    li.firstElementChild?.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+}
+
+// Строки ниже экрана вырастают, когда до них долистали
+const onScroll = new IntersectionObserver((seen) => {
+    for (const { isIntersecting, target } of seen) {
+        if (!isIntersecting) continue;
+        onScroll.unobserve(target);
+        grow(target);
+    }
+});
+
+// Новые строки: видимые растут по очереди сразу, остальные при прокрутке
+function reveal(target) {
+    let order = 0;
+    for (const li of target.children) {
+        const { top, height } = li.getBoundingClientRect();
+        if (height && top < innerHeight && top + height > 0) grow(li, order++ * 40);
+        else onScroll.observe(li);
+    }
+}
+
 // Имена файлов вставляются только через textContent, чтобы они не стали разметкой
 function addRow(target, control, icon, name, info) {
     const li = document.createElement("li");
@@ -143,10 +175,12 @@ function addFolder(target, path, name) {
     li.append(body);
 
     button.addEventListener("click", () => {
-        if (!inner.childElementCount) renderFolder(inner, path);
+        const fresh = !inner.childElementCount;
+        if (fresh) renderFolder(inner, path);
         body.offsetHeight; // браузер должен увидеть свёрнутое состояние, иначе анимации не будет
         const open = li.classList.toggle("is-open");
         button.setAttribute("aria-expanded", open);
+        if (open) reveal(inner);
     });
 }
 
@@ -181,59 +215,59 @@ function show(folder) {
     renderFolder(list, folder);
 }
 
-// Прямоугольник одной строки внутри списка, в виде обрезки всего списка
-const clipTo = (top, height, total) => `inset(${top}px 0px ${Math.max(total - top - height, 0)}px 0px round 16px)`;
-const FULL = "inset(0px 0px 0px 0px round 16px)";
-
-function animate(frames, duration) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) duration = 0;
-    const easing = getComputedStyle(list).getPropertyValue("--ease-apple").trim() || "ease";
-    const animation = list.animate(frames, { duration, fill: "forwards", easing: "ease" });
-    try { animation.effect.updateTiming({ easing }); } catch { /* старый браузер: обычный ease */ }
-    return animation;
+// Высота блока меняется плавно вместе с переходом
+function resize(from, to) {
+    if (!calm()) list.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 450, easing: EASE });
 }
 
-// Папка разворачивается из своей строки на весь блок
+// Строки новой папки выезжают из карточки, на которую нажали
 async function enter(folder, row) {
     if (moving) return;
     moving = true;
-    const top = row.offsetTop - list.offsetTop;
-    const height = row.offsetHeight;
+    const start = row.offsetTop;
     const before = list.offsetHeight;
     list.classList.add("files--into");
+    onScroll.disconnect();
     show(folder);
-    const after = list.offsetHeight;
-    const animation = animate([
-        { height: `${before}px`, clipPath: clipTo(top, height, before) },
-        { height: `${after}px`, clipPath: FULL },
-    ], 500);
-    await animation.finished;
-    animation.cancel();
+    resize(before, list.offsetHeight);
+    if (!calm()) {
+        const animations = [...list.children].map((li) => {
+            li.firstElementChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: EASE });
+            return li.animate(
+                [{ translate: `0 ${start - li.offsetTop}px`, scale: .9 }, { translate: "0 0", scale: 1 }],
+                { duration: 450, easing: EASE },
+            );
+        });
+        await Promise.allSettled(animations.map((animation) => animation.finished));
+    }
     list.querySelector(".files__row")?.focus({ preventScroll: true });
     moving = false;
 }
 
-// Обратно: содержимое сворачивается в строку папки, из которой вышли
+// Обратно: строки складываются в место папки, из которой вышли
 async function leave() {
     if (moving) return;
     moving = true;
     const from = current;
     const parent = parentOf(from);
-    const row = list.firstElementChild;
-    const step = row.offsetHeight + 8;
+    const first = list.firstElementChild;
     const index = childrenOf(parent).findIndex((entry) => entry.path === from) + (parent ? 1 : 0);
+    const end = first.offsetTop + index * (first.offsetHeight + 8);
+    if (!calm()) {
+        const animations = [...list.children].map((li) => {
+            li.firstElementChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" });
+            return li.animate(
+                [{ translate: "0 0", scale: 1 }, { translate: `0 ${end - li.offsetTop}px`, scale: .9 }],
+                { duration: 250, easing: "ease-in", fill: "forwards" },
+            );
+        });
+        await Promise.allSettled(animations.map((animation) => animation.finished));
+    }
     const before = list.offsetHeight;
-    const total = (childrenOf(parent).length + (parent ? 1 : 0)) * step;
-    const collapse = animate([
-        { height: `${before}px`, clipPath: FULL },
-        { height: `${total}px`, clipPath: clipTo(index * step, row.offsetHeight, total) },
-    ], 400);
-    await collapse.finished;
+    onScroll.disconnect();
     show(parent);
-    collapse.cancel();
-    const fade = animate([{ opacity: .3 }, { opacity: 1 }], 250);
-    await fade.finished;
-    fade.cancel();
+    resize(before, list.offsetHeight);
+    reveal(list);
     list.children[index]?.querySelector(".files__row")?.focus({ preventScroll: true });
     moving = false;
 }
@@ -245,7 +279,10 @@ for (const radio of document.querySelectorAll('[name="folders"]')) {
         mode = radio.value;
         try { localStorage.setItem(MODE_KEY, mode); } catch { /* не запомнится, не страшно */ }
         list.classList.remove("files--into");
-        if (entries.length) show("");
+        if (entries.length) {
+            show("");
+            reveal(list);
+        }
     });
 }
 
@@ -260,5 +297,6 @@ loadTree()
     .then((result) => {
         entries = result;
         show("");
+        reveal(list);
     })
     .catch((error) => showMessage(`Не удалось загрузить файлы: ${error.message}`));
