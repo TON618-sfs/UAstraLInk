@@ -83,7 +83,7 @@
 }
 /* Кнопка занимает всю строку: нажать можно в любое место карточки */
 .files li .files__row { width: 100%; padding: 0 14px; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
-.files li:has(.files__row) { padding: 0; }
+ul.files li:has(.files__row) { padding: 0; } /* ul нужен, чтобы перебить .files li:last-child из glass-all.css */
 .files__row:focus-visible { outline: 2px solid var(--main-focus); outline-offset: -2px; }
 .files__name { min-width: 0; overflow-wrap: anywhere; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: var(--space); min-height: 56px; }
